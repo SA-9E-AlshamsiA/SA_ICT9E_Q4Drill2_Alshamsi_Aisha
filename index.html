@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quintessential&display=swap">
+    <title>Q4 Drill 2</title>
+</head>
+<body>
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100 py-5">
+
+    <div class="card-main rounded-5 p-4 p-md-5">
+
+            <div class="row g-4 align-items-center">
+
+    <!-- heat index form -->
+    <div class="col-lg-7">
+        <h1 class="page-title">Heat Index Checker</h1>
+        <h2 class="page-subtitle">Find out how hot it is in your area.</h2>
+        <p class="page-desc">
+        When air temperature and humidity are combined, the heat index indicates how hot it truly feels. The air feels much hotter than the thermometer indicates because high humidity slows down sweat evaporation.
+    </p>
+
+    <!-- toggleable instructions -->
+    <details class="note-box mb-3" ontoggle="showNote(this)">
+        <summary>How to use ▾</summary>
+        <span id="note-text"></span>
+    </details>
+
+    <form>
+        <label class="field-label" for="temp">Temperature in °C</label>
+        <input
+        type="number"
+        class="form-control field-input mb-3"
+        id="temp"
+        placeholder="e.g. 32"
+        >
+        <label class="field-label" for="humid">Humidity in %</label>
+        <input
+        type="number"
+        class="form-control field-input mb-3"
+        id="humid"
+        placeholder="e.g. 65"
+        >
+
+        <button type="button" class="btn btn-check-hi" onclick="checkHeatIndex()">
+            Check Heat Index
+        </button>
+
+        <!-- error message -->
+        <p class="err-msg mt-2" id="errmsg"></p>
+
+    </form>
+
+    <!-- results displayed -->
+    <div class="result-box mt-3" id="result-box" style="display:none;">
+        <div class="result-hi" id="result-hi"></div>
+        <div class="result-status" id="result-status"></div>
+    </div>
+
+    <!-- sources -->
+    <p class="source-link mt-3">
+        Source:
+        <a href="https://www.weather.gov/ama/heatindex" target="_blank" rel="noopener">
+            NOAA – National Weather Service Heat Index
+        </a>
+    </p>
+
+</div>
+
+<div class="col-lg-5 d-flex flex-column justify-content-center align-items-center gap-2">
+
+    <div class="tip-section">
+
+        <div class="gif-wrapper" onclick="toggleHydrate()" id="gif-wrapper">
+            <img src="https://i.pinimg.com/originals/ed/69/89/ed69898c0c65dea2f0cb206a08e64250.gif"
+            class="cat-gif">
+        </div>
+
+        <div class="hydrate-tip" id="hydrate-tip" style="display:none;">
+            <span class="tip-icon">⋆｡ﾟ🌊｡</span>
+            <strong>Stay Hydrated!</strong><br>
+            Drink water every 15–20 minutes in hot weather.
+            Avoid sugary or caffeinated drinks, as they dehydrate you faster.
+        </div>
+
+    </div>
+
+    <!--heat index scale legend -->
+    <div class="scale-box mt-2 w-100">
+        <p class="scale-title">Heat Index Scale</p>
+        <div class="scale-row cool">≤ 27°C — Comfortable / Cool</div>
+        <div class="scale-row warm">28–32°C — Warm</div>
+        <div class="scale-row hot">33–37°C — Hot</div>
+        <div class="scale-row veryhot">38–41°C — Very Hot / Caution</div>
+        <div class="scale-row extreme">≥ 42°C — Extreme Heat / Danger</div>
+     </div> 
+
+    </div> 
+    </div> 
+
+</div>
+
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>
